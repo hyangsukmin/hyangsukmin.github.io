@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Import the Research Radar artifact into Jekyll posts.
+"""Import the Research Radar newsletter page into Jekyll posts.
 
-The radar lives as a single continuously-updated Claude artifact that keeps
-every past edition inside itself as an accordion section. This splits it back
-apart: one post per issue at _posts/<date>-radar.html, holding the artifact's
-own markup so _layouts/radar.liquid can render it in the artifact's design.
+The radar is typeset by the paper-radar repository
+(0-papers/_newsletter/build.py) as a single page that keeps the recent
+editions inside itself as accordion sections. This splits it back apart: one
+post per issue at _posts/<date>-radar.html, holding the page's own markup so
+_layouts/radar.liquid can render it in the newsletter's design.
 
 Usage:
-    python3 scripts/import_radar.py <artifact.html> [<older-export.html> ...]
+    python3 scripts/import_radar.py <index.html> [<older-export.html> ...]
 
-Sources are applied in order, so put the freshest export last -- it wins for
+Sources are applied in order, so put the freshest page last -- it wins for
 any date the earlier ones also contain. Dates not present in a source are
-left alone, so old issues the artifact has since dropped stay published.
+left alone, so old issues the page has since dropped stay published.
 
-The artifact is behind a claude.ai login, so it can't be curl'd; read it with
-Claude Code's Artifact tool (action: read), which saves the full HTML to a
-local file, and pass that file here. See .claude/commands/daily-radar.md.
+The page used to be published as a Claude artifact and fetched back from
+there; that hop is gone. paper-radar's /daily-brief routine builds the page
+and runs this script directly. See .claude/commands/daily-radar.md.
 """
 import html
 import json
